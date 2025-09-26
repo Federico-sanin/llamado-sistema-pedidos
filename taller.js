@@ -1,21 +1,4 @@
-//Productos
-
-let productos =[{
-    id : "Producto 1",
-    nombre : "Bandeja Paisa",
-    precio : 45000,
-    categoria : "Almuerzos"
-},
-{
-    id : "Producto 2",
-    nombre : "Ajiaco",
-    precio : 40000,
-    categoria : "Almuerzos"
-}
-]
-
-//pedidos
-
+// 3. Reportes
 let pedidos =[
     {
         id_pedido : 1,
@@ -33,4 +16,18 @@ let pedidos =[
     }
 
 ]
+//mostrar cuantos pedidos hay por estado
+let reporte_pedido = "Entregado"
+let reporte_por_pedidos= pedidos.filter(i => i.estado === reporte_pedido).length
+console.log("En estado " + reporte_pedido + " hay " + reporte_por_pedidos + " Pedidos")
+ 
+// calcular el total de ventas
+let total_precio = 0
+let filtro1 = pedidos.filter(i => i.estado === "Entregado")
+
+for (let i = 0; i < filtro1.length; i++) {
+    total_precio += filtro1[i].total
+}
+
+console.log("La suma de todos los precios en estado entragado es:", total_precio)
 
